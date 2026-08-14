@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17123d">
+<title>QUESTARA — Petualangan Menaklukkan Ilmu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#100c2c;--panel:#1c1745;--panel2:#28205b;--text:#fff;
+  --gold:#ffd166;--cyan:#5ee7f2;--pink:#ff6b9d;--green:#55d98b;
+  --orange:#ff9f43;--muted:#b9b4d8;--danger:#ff6b6b;
+}
+body{font-family:Trebuchet MS,Arial,sans-serif;background:radial-gradient(circle at 50% 0,#332878 0,#100c2c 55%);color:var(--text);min-height:100vh;overflow-x:hidden}
+button{font:inherit;border:0;cursor:pointer}
+.hidden{display:none!important}
+#app{min-height:100vh}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(16,12,44,.92);backdrop-filter:blur(12px);border-bottom:1px solid #423878;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:1000;letter-spacing:2px;color:var(--gold)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#28205b;border:1px solid #4a3d86;padding:7px 11px;border-radius:999px;font-weight:800;font-size:13px}
+.screen{display:none;min-height:calc(100vh - 64px);padding:24px 16px}.screen.active{display:block}.wrap{max-width:1100px;margin:auto}
+.btn{padding:13px 20px;border-radius:15px;font-weight:900;color:#17123d;background:var(--gold);box-shadow:0 5px 0 #b78927;transition:.15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b78927}.btn.secondary{background:#fff;box-shadow:0 5px 0 #bbb}.btn.cyan{background:var(--cyan);box-shadow:0 5px 0 #279ca8}.btn.pink{background:var(--pink);box-shadow:0 5px 0 #a93e68}.btn.green{background:var(--green);box-shadow:0 5px 0 #27945a}
+.hero{text-align:center;padding:38px 10px 22px}.logo-mark{font-size:74px;filter:drop-shadow(0 10px 15px #0006);animation:float 3s ease-in-out infinite}.hero h1{font-size:clamp(42px,9vw,82px);letter-spacing:5px;color:var(--gold);text-shadow:0 6px 0 #8d6520}.hero .tag{font-size:18px;color:var(--cyan);font-weight:900}.hero p{max-width:680px;margin:15px auto;color:var(--muted);line-height:1.6}
+@keyframes float{50%{transform:translateY(-10px)}}
+.panel{background:linear-gradient(145deg,#211a4e,#17133b);border:1px solid #44387e;border-radius:28px;padding:24px;box-shadow:0 18px 50px #0005}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}.menu-card{padding:22px;border-radius:22px;background:#28205b;color:white;border:1px solid #51458e;text-align:center;font-weight:900;transition:.2s}.menu-card:hover{transform:translateY(-5px);border-color:var(--gold)}.menu-card .ico{display:block;font-size:46px;margin-bottom:8px}
+.title{text-align:center;margin-bottom:18px}.title h2{font-size:32px}.title p{color:var(--muted);margin-top:7px}
+.form{text-align:center}.input{width:min(420px,100%);padding:15px 18px;border-radius:15px;border:2px solid #51458e;background:#100c2c;color:#fff;outline:none;font-weight:800;margin:12px 0}.input:focus{border-color:var(--cyan)}
+.map{position:relative;min-height:650px;overflow:hidden;border-radius:32px;padding:25px;background:linear-gradient(180deg,#17134a,#153e4b 55%,#102b35);border:1px solid #4a3d86}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:70px 70px;opacity:.18}.map-inner{position:relative;z-index:2}.worlds{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:760px;margin:30px auto}.world{padding:22px;border-radius:25px;background:#241c55;border:2px solid #493d7f;color:#fff;text-align:left;position:relative;min-height:135px;transition:.2s}.world:hover{transform:scale(1.03);border-color:var(--gold)}.world.locked{filter:grayscale(1);opacity:.45}.world .wico{font-size:48px}.world strong{display:block;font-size:20px}.world small{color:var(--muted)}.lock{position:absolute;right:16px;top:16px;font-size:24px}
+.quest-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.quest{padding:20px;border-radius:20px;background:#28205b;border:1px solid #51458e}.quest h3{margin:8px 0}.quest p{color:var(--muted);font-size:14px;line-height:1.4}
+.battle-card{max-width:850px;margin:auto}.fighters{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:12px;margin:20px 0}.fighter{text-align:center;background:#211a4e;border:1px solid #44387e;padding:16px;border-radius:24px}.avatar{font-size:65px}.hp{height:14px;background:#3a345f;border-radius:999px;overflow:hidden;margin-top:8px}.hp i{display:block;height:100%;background:var(--green);transition:.3s}.vs{text-align:center;color:var(--pink);font-size:25px;font-weight:1000}.question{background:#28205b;border:1px solid #51458e;border-radius:24px;padding:25px;text-align:center;margin:15px 0}.qnum{color:var(--cyan);font-weight:900;font-size:13px}.qtext{font-size:clamp(22px,5vw,34px);font-weight:1000;margin-top:10px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{padding:17px;border-radius:17px;background:#fff;color:#17123d;font-weight:900;border:3px solid transparent;min-height:58px}.answer:hover{border-color:var(--cyan)}.answer.correct{background:var(--green)}.answer.wrong{background:var(--danger);color:#fff}
+.result{text-align:center}.result .big{font-size:90px}.reward{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px}.reward span{background:#28205b;border:1px solid #51458e;padding:12px 18px;border-radius:16px;font-weight:900}
+.profile{display:grid;grid-template-columns:280px 1fr;gap:20px}.profile-left{text-align:center}.hero-avatar{font-size:110px}.levelbar{height:18px;background:#39325e;border-radius:99px;overflow:hidden;margin:10px 0 5px}.levelbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0}.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.badge{padding:18px;text-align:center;border-radius:18px;background:#28205b;border:1px solid #51458e;font-size:34px}.badge small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.modal{position:fixed;inset:0;background:#08051dcc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}.modal-box{max-width:500px;width:100%;background:#211a4e;border:2px solid #55458e;border-radius:28px;padding:28px;text-align:center;box-shadow:0 25px 70px #0009}.modal-box h2{font-size:30px;color:var(--gold)}.modal-box p{color:var(--muted);line-height:1.6;margin:12px 0 20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#fff;color:#17123d;padding:12px 18px;border-radius:999px;font-weight:900;z-index:80;transition:.3s}.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:650px){.topbar{align-items:flex-start;flex-direction:column}.stats{justify-content:flex-start}.screen{padding:14px 10px}.worlds{grid-template-columns:1fr}.fighters{grid-template-columns:1fr}.vs{display:none}.answers{grid-template-columns:1fr}.profile{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <div class="brand">🧭 QUESTARA</div>
+  <div class="stats">
+    <div class="pill">👤 <span id="playerNameTop">Quest Hero</span></div>
+    <div class="pill">❤️ <span id="hpTop">3</span></div>
+    <div class="pill">⭐ <span id="xpTop">0</span></div>
+    <div class="pill">🪙 <span id="coinTop">0</span></div>
+  </div>
+</header>
+
+<section id="welcome" class="screen active">
+  <div class="wrap">
+    <div class="hero">
+      <div class="logo-mark">🧭</div>
+      <h1>QUESTARA</h1>
+      <div class="tag">PETUALANGAN MENAKLUKKAN ILMU</div>
+      <p>Jadilah Quest Hero! Jelajahi lima dunia, selesaikan misi, kalahkan penjaga, kumpulkan kristal pengetahuan, dan buka jalan menuju Knowledge Castle.</p>
+      <div class="panel form">
+        <h2>Siapa nama petualangmu?</h2>
+        <input id="nameInput" class="input" maxlength="18" placeholder="Contoh: Ihsan">
+        <br>
+        <button class="btn" onclick="beginQuest()">🚀 MULAI PETUALANGAN</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="home" class="screen">
+  <div class="wrap">
+    <div class="hero" style="padding-top:15px">
+      <div class="logo-mark" style="font-size:55px">🧭</div>
+      <h1 style="font-size:48px">QUESTARA</h1>
+      <div class="tag">Halo, <span id="heroName">Quest Hero</span>! 👋</div>
+    </div>
+    <div class="panel">
+      <div class="menu">
+        <button class="menu-card" onclick="show('map')"><span class="ico">🗺️</span>PETA PETUALANGAN<small> Jelajahi dunia Questara</small></button>
+        <button class="menu-card" onclick="chooseSubject('training')"><span class="ico">📚</span>TRAINING<small> Latihan tanpa tekanan</small></button>
+        <button class="menu-card" onclick="chooseSubject('machine')"><span class="ico">🤖</span>LAWAN MESIN<small> Tantang penjaga dunia</small></button>
+        <button class="menu-card" onclick="chooseSubject('friend')"><span class="ico">👥</span>LAWAN KAWAN<small> Battle 2 pemain</small></button>
+        <button class="menu-card" onclick="show('profile')"><span class="ico">🏆</span>PROFIL HERO<small> Lihat progres & badge</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="screen">
+  <div class="wrap">
+    <div class="map">
+      <div class="stars"></div>
+      <div class="map-inner">
+        <div class="title"><h2>🗺️ PETA QUESTARA</h2><p>Taklukkan dunia satu per satu untuk membuka gerbang Knowledge Castle.</p></div>
+        <div class="worlds">
+          <button class="world" id="world-math" onclick="openWorld('math')"><span class="wico">🔢</span><strong>Math Valley</strong><small>Lembah angka & teka-teki matematika</small></button>
+          <button class="world" id="world-english" onclick="openWorld('english')"><span class="wico">🇬🇧</span><strong>English Island</strong><small>Vocabulary & simple English</small><span class="lock" id="lock-english">🔒</span></button>
+          <button class="world" id="world-indonesia" onclick="openWorld('indonesia')"><span class="wico">📚</span><strong>Word Forest</strong><small>Kata, kalimat & cerita</small><span class="lock" id="lock-indonesia">🔒</span></button>
+          <button class="world" id="world-arab" onclick="openWorld('arab')"><span class="wico">🕌</span><strong>Arabia Desert</strong><small>Kosakata Bahasa Arab dasar</small><span class="lock" id="lock-arab">🔒</span></button>
+          <button class="world" id="world-pancasila" onclick="openWorld('pancasila')"><span class="wico">🦅</span><strong>Pancasila Kingdom</strong><small>Nilai, simbol & perilaku Pancasila</small><span class="lock" id="lock-pancasila">🔒</span></button>
+          <button class="world" id="world-boss" onclick="startBoss()"><span class="wico">🏰</span><strong>Knowledge Castle</strong><small>Final Boss: Monster Kebosanan</small><span class="lock" id="lock-boss">🔒</span></button>
+        </div>
+        <div style="text-align:center"><button class="btn secondary" onclick="show('home')">🏠 Kembali ke Desa</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="world" class="screen">
+  <div class="wrap">
+    <div class="panel">
+      <div class="title"><h2 id="worldTitle">World</h2><p id="worldDesc"></p></div>
+      <div class="quest-list" id="questList"></div>
+      <div style="text-align:center;margin-top:22px"><button class="btn secondary" onclick="show('map')">← Kembali ke Peta</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="mode" class="screen">
+  <div class="wrap">
+    <div class="panel">
+      <div class="title"><h2 id="modeTitle">Pilih Mode</h2><p id="modeDesc"></p></div>
+      <div class="menu">
+        <button class="menu-card" onclick="launchGame('training')"><span class="ico">📚</span>TRAINING<small>Belajar dengan hint</small></button>
+        <button class="menu-card" onclick="launchGame('machine')"><span class="ico">🤖</span>LAWAN MESIN<small>Battle melawan penjaga</small></button>
+        <button class="menu-card" onclick="launchGame('friend')"><span class="ico">👥</span>LAWAN KAWAN<small>2 pemain di satu perangkat</small></button>
+      </div>
+      <div style="text-align:center;margin-top:22px"><button class="btn secondary" onclick="show('map')">← Kembali</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="wrap battle-card">
+    <div class="panel">
+      <div class="title"><h2 id="gameTitle">Math Valley</h2><p id="gameMode">Battle</p></div>
+      <div class="fighters">
+        <div class="fighter"><div class="avatar">🧭</div><strong id="fighterName">Quest Hero</strong><div class="hp"><i id="playerBar"></i></div></div>
+        <div class="vs">VS</div>
+        <div class="fighter"><div class="avatar" id="enemyAvatar">🐉</div><strong id="enemyName">Naga</strong><div class="hp"><i id="enemyBar"></i></div></div>
+      </div>
+      <div class="question"><div class="qnum" id="qNum">MISI 1/5</div><div class="qtext" id="qText">...</div></div>
+      <div class="answers" id="answers"></div>
+      <div style="text-align:center;margin-top:18px"><button class="btn secondary" onclick="show('map')">🗺️ Keluar</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="wrap"><div class="panel result">
+    <div class="big" id="resultIcon">🏆</div>
+    <h2 id="resultTitle">Misi Selesai!</h2>
+    <p id="resultText"></p>
+    <div class="reward"><span>⭐ +<b id="gainXp">0</b> XP</span><span>🪙 +<b id="gainCoin">0</b> Coin</span><span>💎 <b id="gainCrystal">0</b> Crystal</span></div>
+    <button class="btn" onclick="show('map')">🗺️ LANJUTKAN PETUALANGAN</button>
+    <button class="btn secondary" onclick="show('home')">🏠 DESA QUESTARA</button>
+  </div></div>
+</section>
+
+<section id="profile" class="screen">
+  <div class="wrap"><div class="panel profile">
+    <div class="profile-left"><div class="hero-avatar">🧭</div><h2 id="profileName">Quest Hero</h2><p>Level <b id="levelText">1</b></p><div class="levelbar"><i id="levelBar"></i></div><small id="levelXp">0 / 100 XP</small></div>
+    <div>
+      <div class="quest-list">
+        <div class="quest"><h3>⭐ XP</h3><p id="profileXp">0</p></div>
+        <div class="quest"><h3>🪙 Coin</h3><p id="profileCoin">0</p></div>
+        <div class="quest"><h3>💎 Crystal</h3><p id="profileCrystal">0</p></div>
+      </div>
+      <h3 style="margin:25px 0 12px">🏅 Koleksi Badge</h3>
+      <div class="badges">
+        <div class="badge">🔢<small>Math Hero</small></div>
+        <div class="badge">🇬🇧<small>English Star</small></div>
+        <div class="badge">📚<small>Word Master</small></div>
+        <div class="badge">🕌<small>Arabic Star</small></div>
+        <div class="badge">🦅<small>Pancasila Hero</small></div>
+        <div class="badge">👑<small>Quest Champion</small></div>
+      </div>
+      <div style="margin-top:22px"><button class="btn secondary" onclick="show('home')">🏠 Kembali</button></div>
+    </div>
+  </div></div>
+</section>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="modalTitle">Hebat!</h2><p id="modalText"></p>
+    <button class="btn" onclick="closeModal()">LANJUT ⚔️</button>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+</div>
+
+<script>
+const worlds={
+ math:{name:"Math Valley",icon:"🔢",desc:"Lembah angka tempat Naga Angka menjaga Kristal Matematika.",enemy:"🐉",enemyName:"Naga Angka"},
+ english:{name:"English Island",icon:"🇬🇧",desc:"Pulau penuh hewan, warna, keluarga, dan kata-kata bahasa Inggris.",enemy:"🦊",enemyName:"Fox Master"},
+ indonesia:{name:"Word Forest",icon:"📚",desc:"Hutan kata tempat Penjaga Buku menyimpan rahasia bahasa.",enemy:"👺",enemyName:"Raksasa Kata"},
+ arab:{name:"Arabia Desert",icon:"🕌",desc:"Gurun ajaib dengan kosakata Bahasa Arab dasar.",enemy:"🐪",enemyName:"Penjaga Gurun"},
+ pancasila:{name:"Pancasila Kingdom",icon:"🦅",desc:"Kerajaan tempat nilai-nilai Pancasila diuji melalui berbagai situasi.",enemy:"👹",enemyName:"Monster Egois"}
+};
+const bank={
+math:[
+["7 × 8 = ?",["54","56","64","48"],1],
+["36 ÷ 4 = ?",["6","8","9","12"],2],
+["125 + 75 = ?",["190","200","210","220"],1],
+["500 − 275 = ?",["215","225","235","250"],1],
+["Setengah + setengah = ?",["1","2","1/2","0"],0],
+["9 × 6 = ?",["45","54","63","56"],1],
+["72 ÷ 8 = ?",["7","8","9","10"],2]
+],
+english:[
+["What color is the sky?",["Blue","Green","Red","Black"],0],
+["Which animal says 'meow'?",["Dog","Cat","Cow","Horse"],1],
+["'Apel' in English is...",["Apple","Orange","Banana","Grape"],0],
+["What comes after nine?",["Eight","Ten","Eleven","Seven"],1],
+["My mother's daughter is my...",["Brother","Father","Sister","Uncle"],2],
+["What is the opposite of 'big'?",["Small","Long","Fast","Tall"],0]
+],
+indonesia:[
+["Lawan kata 'besar' adalah...",["tinggi","kecil","panjang","luas"],1],
+["Sinonim 'senang' adalah...",["sedih","marah","gembira","takut"],2],
+["Kalimat yang benar adalah...",["Saya pergi ke sekolah.","saya pergi sekolah","Saya pergi ke sekolah","saya Pergi ke Sekolah."],0],
+["Hewan yang hidup di air disebut...",["mamalia","akuatik","unggas","reptil"],1],
+["Antonim 'panjang' adalah...",["lebar","tinggi","pendek","besar"],2],
+["Kata yang tepat: 'Ibu ... nasi di dapur.'",["memasak","memasaklah","dimasak","masakan"],0]
+],
+arab:[
+["Bahasa Arab dari 'buku'?",["كِتَابٌ","قَلَمٌ","بَيْتٌ","مَدْرَسَةٌ"],0],
+["Bahasa Arab dari 'rumah'?",["كِتَابٌ","بَيْتٌ","بَابٌ","قَلَمٌ"],1],
+["Bahasa Arab dari 'satu'?",["وَاحِدٌ","اثْنَانِ","ثَلَاثَةٌ","أَرْبَعَةٌ"],0],
+["Bahasa Arab dari 'ibu'?",["أَبٌ","أَخٌ","أُمٌّ","أُخْتٌ"],2],
+["Bahasa Arab dari 'pena'?",["كِتَابٌ","قَلَمٌ","كُرْسِيٌّ","بَيْتٌ"],1],
+["Bahasa Arab dari 'ayah'?",["أُمٌّ","أَبٌ","أُخْتٌ","بِنْتٌ"],1]
+],
+pancasila:[
+["Lambang sila pertama adalah...",["Bintang","Rantai","Pohon beringin","Kepala banteng"],0],
+["Menolong teman yang kesulitan merupakan contoh...",["Kemanusiaan","Perselisihan","Kesombongan","Kemalasan"],0],
+["Gotong royong mencerminkan sikap...",["Bekerja sama","Mementingkan diri sendiri","Bertengkar","Malas"],0],
+["Musyawarah dilakukan untuk...",["Mencari musuh","Mencari keputusan bersama","Bertengkar","Bermain"],1],
+["Lambang sila kelima adalah...",["Bintang","Rantai","Padi dan kapas","Pohon beringin"],2],
+["Saat berbeda pendapat dengan teman, sebaiknya...",["Memaksa","Bermusyawarah","Marah","Pergi"],1]
+]};
+let state=JSON.parse(localStorage.getItem("questaraSave")||"null")||{name:"",xp:0,coin:0,crystal:0,unlocked:["math"],completed:[]};
+let currentWorld="math",currentMode="training",questions=[],qIndex=0,correct=0,pHp=3,eHp=100,battleFriend=false;
+
+function save(){localStorage.setItem("questaraSave",JSON.stringify(state));updateUI()}
+function updateUI(){
+  const level=Math.floor(state.xp/100)+1, rem=state.xp%100;
+  document.getElementById("playerNameTop").textContent=state.name||"Quest Hero";
+  document.getElementById("heroName").textContent=state.name||"Quest Hero";
+  document.getElementById("hpTop").textContent=pHp;
+  document.getElementById("xpTop").textContent=state.xp;
+  document.getElementById("coinTop").textContent=state.coin;
+  document.getElementById("profileName").textContent=state.name||"Quest Hero";
+  document.getElementById("levelText").textContent=level;
+  document.getElementById("profileXp").textContent=state.xp;
+  document.getElementById("profileCoin").textContent=state.coin;
+  document.getElementById("profileCrystal").textContent=state.crystal;
+  document.getElementById("levelBar").style.width=rem+"%";
+  document.getElementById("levelXp").textContent=rem+" / 100 XP";
+  refreshLocks();
+}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");updateUI()}
+function beginQuest(){
+  const n=document.getElementById("nameInput").value.trim();
+  state.name=n||"Quest Hero";save();show("home");
+}
+function refreshLocks(){
+  const order=["math","english","indonesia","arab","pancasila"];
+  order.forEach((w,i)=>{
+    const el=document.getElementById("world-"+w),lock=document.getElementById("lock-"+w);
+    const ok=state.unlocked.includes(w);
+    el.classList.toggle("locked",!ok);
+    if(lock)lock.textContent=ok?"":"🔒";
+  });
+  const boss=document.getElementById("world-boss"), lock=document.getElementById("lock-boss");
+  const all=order.every(w=>state.completed.includes(w));
+  boss.classList.toggle("locked",!all);lock.textContent=all?"":"🔒";
+}
+function openWorld(w){
+  if(!state.unlocked.includes(w)){toast("🔒 Dunia ini belum terbuka!");return}
+  currentWorld=w;
+  document.getElementById("worldTitle").textContent=worlds[w].icon+" "+worlds[w].name;
+  document.getElementById("worldDesc").textContent=worlds[w].desc;
+  const list=document.getElementById("questList");
+  list.innerHTML="";
+  for(let i=1;i<=5;i++){
+    const b=document.createElement("button");b.className="quest";b.innerHTML=`<div style="font-size:35px">${i<5?"🗺️":"👑"}</div><h3>${i<5?"Misi "+i:"Guardian Battle"}</h3><p>${i<5?"Selesaikan tantangan untuk mendapatkan XP dan Coin.":"Kalahkan penjaga dunia!"}</p>`;
+    b.onclick=()=>chooseModeForWorld(w);list.appendChild(b);
+  }
+  show("world");
+}
+function chooseModeForWorld(w){currentWorld=w;document.getElementById("modeTitle").textContent=worlds[w].icon+" "+worlds[w].name;document.getElementById("modeDesc").textContent="Pilih gaya petualanganmu.";show("mode")}
+function chooseSubject(mode){
+  currentMode=mode;
+  const first=state.unlocked[0]||"math";currentWorld=first;
+  document.getElementById("modeTitle").textContent=mode==="training"?"📚 TRAINING":mode==="machine"?"🤖 LAWAN MESIN":"👥 LAWAN KAWAN";
+  document.getElementById("modeDesc").textContent="Pilih dunia yang ingin kamu tantang.";
+  const wrap=document.getElementById("mode").querySelector(".menu");
+  wrap.innerHTML="";
+  Object.keys(worlds).forEach(w=>{
+    if(state.unlocked.includes(w)){
+      const b=document.createElement("button");b.className="menu-card";b.innerHTML=`<span class="ico">${worlds[w].icon}</span>${worlds[w].name}<small>Pilih dunia</small>`;b.onclick=()=>{currentWorld=w;launchGame(mode)};wrap.appendChild(b);
+    }
+  });
+  show("mode");
+}
+function launchGame(mode){
+  currentMode=mode;questions=shuffle(bank[currentWorld]).slice(0,5);qIndex=0;correct=0;pHp=3;eHp=100;
+  document.getElementById("gameTitle").textContent=worlds[currentWorld].icon+" "+worlds[currentWorld].name;
+  document.getElementById("gameMode").textContent=mode==="training"?"📚 Training":mode==="machine"?"🤖 Lawan Mesin":"👥 Lawan Kawan";
+  document.getElementById("enemyAvatar").textContent=mode==="friend"?"👧":worlds[currentWorld].enemy;
+  document.getElementById("enemyName").textContent=mode==="friend"?"Teman":" "+worlds[currentWorld].enemyName;
+  show("game");loadQuestion();
+}
+function startBoss(){
+  if(!Object.keys(worlds).every(w=>state.completed.includes(w))){toast("🔒 Kalahkan semua Guardian terlebih dahulu!");return}
+  currentWorld="pancasila";currentMode="machine";questions=shuffle(bank.math.concat(bank.english,bank.indonesia,bank.arab,bank.pancasila)).slice(0,8);qIndex=0;correct=0;pHp=5;eHp=100;
+  document.getElementById("gameTitle").textContent="🏰 KNOWLEDGE CASTLE";
+  document.getElementById("gameMode").textContent="👹 FINAL BOSS — MONSTER KEBOOSAN";
+  document.getElementById("enemyAvatar").textContent="👹";document.getElementById("enemyName").textContent="Monster Kebosanan";
+  show("game");loadQuestion();
+}
+function loadQuestion(){
+  if(qIndex>=questions.length){finish(true);return}
+  const q=questions[qIndex];document.getElementById("qNum").textContent=`MISI ${qIndex+1}/${questions.length}`;document.getElementById("qText").textContent=q[0];
+  const area=document.getElementById("answers");area.innerHTML="";
+  q[1].forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>answer(i,b);area.appendChild(b)});
+  updateBattle();
+}
+function answer(i,btn){
+  document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+  const q=questions[qIndex], ok=i===q[2];
+  if(ok){btn.classList.add("correct");correct++;eHp=Math.max(0,eHp-(currentMode==="training"?25:30));state.xp+=20;state.coin+=10;toast("✨ Jawaban benar! Serang!")}
+  else{btn.classList.add("wrong");document.querySelectorAll(".answer")[q[2]].classList.add("correct");if(currentMode!=="training")pHp--;toast("💡 Hampir! Coba ingat lagi.")}
+  save();updateBattle();
+  setTimeout(()=>{qIndex++;if(pHp<=0)finish(false);else if(eHp<=0)finish(true);else loadQuestion()},850);
+}
+function finish(won){
+  const need=Math.ceil(questions.length*.6), success=won&&correct>=need;
+  let gx=success?50:10,gc=success?30:5,cr=success?1:0;
+  if(success){state.xp+=gx;state.coin+=gc;state.crystal+=cr;if(!state.completed.includes(currentWorld)&&Object.keys(worlds).includes(currentWorld))state.completed.push(currentWorld);unlockNext()}
+  else{state.xp+=gx;state.coin+=gc}
+  save();document.getElementById("resultIcon").textContent=success?"🏆":"💪";document.getElementById("resultTitle").textContent=success?"PETUALANGAN BERHASIL!":"COBA LAGI, QUEST HERO!";
+  document.getElementById("resultText").textContent=`Kamu menjawab ${correct} dari ${questions.length} tantangan dengan benar.`;
+  document.getElementById("gainXp").textContent=gx;document.getElementById("gainCoin").textContent=gc;document.getElementById("gainCrystal").textContent=cr;show("result");
+}
+function unlockNext(){
+  const order=["math","english","indonesia","arab","pancasila"],i=order.indexOf(currentWorld);
+  if(i>=0&&i<order.length-1&&!state.unlocked.includes(order[i+1])){state.unlocked.push(order[i+1]);toast("🔓 Dunia baru terbuka!")}
+}
+function updateBattle(){
+  document.getElementById("playerBar").style.width=Math.max(0,pHp/(currentMode==="machine"&&pHp===5?5:3)*100)+"%";
+  document.getElementById("enemyBar").style.width=Math.max(0,eHp)+"%";document.getElementById("hpTop").textContent=pHp;
+}
+function closeModal(){}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1200)}
+if(state.name){show("home")}else{show("welcome")}updateUI();
+</script>
+</body>
+</html>
